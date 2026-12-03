@@ -4,26 +4,38 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
   validate:
+
     runs-on: ubuntu-latest
 
     steps:
+
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Validate Terraform Files
-        run: echo "Terraform validation stage"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - name: Validate Ansible Files
-        run: echo "Ansible validation stage"
+      - name: Validate Python
+        run: |
+          python -m py_compile docker/app.py
 
-      - name: Validate Docker Files
-        run: echo "Docker validation stage"
+      - name: Validate Dockerfile Exists
+        run: |
+          test -f docker/Dockerfile
+
+      - name: Validate Terraform Files Exist
+        run: |
+          test -f terraform/provider.tf
+
+      - name: Validate Ansible Files Exist
+        run: |
+          test -f ansible/flask.yml
 
       - name: Pipeline Complete
-        run: echo "Cloud Automation Platform CI completed successfullyyyy"
+        run: |
+          echo "Cloud Automation Platform validation completed successfully"
