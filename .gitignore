@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Python
+__pycache__/
+*.pyc
+
+# AWS Keys
+*.pem
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
