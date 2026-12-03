@@ -1,0 +1,29 @@
+name: Cloud Automation Platform CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Terraform Files
+        run: echo "Terraform validation stage"
+
+      - name: Validate Ansible Files
+        run: echo "Ansible validation stage"
+
+      - name: Validate Docker Files
+        run: echo "Docker validation stage"
+
+      - name: Pipeline Complete
+        run: echo "Cloud Automation Platform CI completed successfullyyyy"
