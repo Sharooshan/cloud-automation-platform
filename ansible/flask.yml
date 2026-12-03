@@ -1,0 +1,39 @@
+---
+- name: Deploy Flask
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Install Python3 Pip
+      apt:
+        name: python3-pip
+        state: present
+        update_cache: yes
+
+    - name: Install Flask
+      pip:
+        name: flask
+        break_system_packages: true
+
+    - name: Create app directory
+      file:
+        path: /opt/flask-app
+        state: directory
+
+    - name: Deploy Flask app
+      copy:
+        dest: /opt/flask-app/app.py
+        content: |
+          from flask import Flask
+
+          app = Flask(__name__)
+
+          app = Flask(__name__)
+
+          @app.route("/")
+          def home():
+              return "Cloud Automation Platform - Managed by Ansible"
+
+          if __name__ == "__main__":
+              app.run(host="0.0.0.0", port=5000)
