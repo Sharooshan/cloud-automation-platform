@@ -1,0 +1,5 @@
+- Installed and configured Ansible
+- Created inventory
+- Connected control node to target node
+- Executed Ansible ping
+- Executed first playbook
