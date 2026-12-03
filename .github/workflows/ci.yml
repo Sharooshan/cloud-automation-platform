@@ -53,20 +53,20 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
 
           script: |
+            echo "Starting deployment..."
+
             mkdir -p /opt/cloud-automation-platform
 
-            cd /opt/cloud-automation-platform
+            rm -rf /opt/cloud-automation-platform/*
 
-            if [ ! -d .git ]; then
-              git clone https://github.com/sharooshan/cloud-automation-platform.git .
-            else
-              git pull origin main
-            fi
+            git clone https://github.com/sharooshan/cloud-automation-platform.git /opt/cloud-automation-platform
 
-            cd docker
+            cd /opt/cloud-automation-platform/docker
 
             docker compose down || true
 
             docker compose up -d --build
 
-            docker pss
+            docker ps
+
+            echo "Deployment completed successfully"
