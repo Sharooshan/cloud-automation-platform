@@ -4,7 +4,7 @@ app = flask.Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Cloud Automation Platform - Pipeline Test2"
+    return "Cloud Automation Platform - Production Environment"
    
 
 if __name__ == "__main__":
